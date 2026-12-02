@@ -24,14 +24,14 @@
        opacity: destacada ? .82 : .15, 'marker-end': positive ? 'url(#pos)' : 'url(#neg)'
      }));
    }
- for(let i=0;i<n;i++){const [x,y]=coords[i],g=el('g',{'data-demo-node':i,tabindex:0,role:'button','aria-pressed':String(selected===i),'aria-label':'P'+(i+1)+'. '+d.nodes[i].recPos+' positivas recibidas; mover con flechas del teclado',class:selected===i?'selected':''});g.append(el('circle',{cx:x,cy:y,r:33,fill:selected===i?C.azul:C.blanco,stroke:C.gris,'stroke-width':3}));const clipId='demo-avatar-'+i;
+ for(let i=0;i<n;i++){const [x,y]=coords[i],g=el('g',{'data-demo-node':i,tabindex:0,role:'button','aria-pressed':String(selected===i),'aria-label':'P'+(i+1)+'. '+'elecciones positivas recibidas: '+d.nodes[i].recPos+'; mover con flechas del teclado',class:selected===i?'selected':''});g.append(el('circle',{cx:x,cy:y,r:33,fill:selected===i?C.azul:C.blanco,stroke:C.gris,'stroke-width':3}));const clipId='demo-avatar-'+i;
  const clip=el('clipPath',{id:clipId});clip.append(el('circle',{cx:x,cy:y,r:30}));scene.append(clip);
  g.append(el('image',{href:Avatares.porIndice(i),x:x-30,y:y-30,width:60,height:60,
    'clip-path':'url(#'+clipId+')','pointer-events':'none'}));
  g.append(el('rect',{x:x-24,y:y+26,width:48,height:20,rx:10,fill:C.blanco,stroke:C.borde}));
  g.append(el('text',{x,y:y+40,'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.tinta,'pointer-events':'none'},'P'+(i+1)));scene.append(g)}}
  document.getElementById('filtroDemo').addEventListener('change',draw);draw();
- function select(i,focus=false){selected=i;draw();document.querySelectorAll('.demo-move').forEach(b=>{b.disabled=false});AnalisisRelacional.destacar(document.getElementById('graficoRankingDemo'),selected);const person=d.nodes[i];document.getElementById('detalleDemo').textContent='P'+(i+1)+': '+person.recPos+' elecciones positivas y '+person.recNeg+' negativas recibidas; '+person.mutPos+' reciprocidades positivas.';if(focus)svg.querySelector('[data-demo-node="'+i+'"]')?.focus();}
+ function select(i,focus=false){selected=i;draw();document.querySelectorAll('.demo-move').forEach(b=>{b.disabled=false});AnalisisRelacional.destacar(document.getElementById('graficoRankingDemo'),selected);const person=d.nodes[i];document.getElementById('detalleDemo').textContent='P'+(i+1)+': '+'elecciones positivas recibidas: '+person.recPos+'; negativas recibidas: '+person.recNeg+'; reciprocidades positivas: '+person.mutPos+'.';if(focus)svg.querySelector('[data-demo-node="'+i+'"]')?.focus();}
  function coord(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
  svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-demo-node]');if(!g||e.button!==0||drag)return;const i=Number(g.getAttribute('data-demo-node'));select(i,true);drag={i,p:coord(e),start:[...coords[i]],pointer:e.pointerId};svg.setPointerCapture(e.pointerId);e.preventDefault();});
  svg.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;const p=coord(e),i=drag.i;coords[i]=[Math.max(45,Math.min(765,drag.start[0]+p.x-drag.p.x)),Math.max(45,Math.min(615,drag.start[1]+p.y-drag.p.y))];draw();});
