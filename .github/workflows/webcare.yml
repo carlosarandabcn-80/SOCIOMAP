@@ -1,0 +1,20 @@
+name: Verificación Webcare
+on:
+  push:
+    branches: [webcare/mantenimiento-20261227]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verificar la rama sin desplegar
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit
+          npm test
+          CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)" npm run test:browser
